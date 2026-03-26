@@ -1,6 +1,7 @@
 import sqlite3
 
 connection = sqlite3.connect('my_db.db')
+cursor = connection.cursor()
 
 cursor.execute('''
 CREATE TABLE IF NOT EXISTS Users (
@@ -10,5 +11,8 @@ email TEXT NOT NULL,
 age INTEGER 
 )
 ''')
+connection.commit()
+
+cursor.execute('CREATE INDEX idx_email ON Users (email)')
 connection.commit()
 connection.close()
