@@ -13,7 +13,12 @@ age INTEGER
 ''')
 connection.commit()
 
-cursor.execute('CREATE INDEX idx_email ON Users (email)')
+cursor.execute('SELECT * FROM Users')
+users = cursor.fetchall()
+for user in users:
+	print(user)
+
+cursor.execute('INSERT INTO Users (ussername, email, age) VALUES (?, ?, ?)', ('newuser', 'newuser@example.com', 28))
 connection.commit()
 
 cursor.execute('SELECT * FROM Users')
@@ -21,7 +26,7 @@ users = cursor.fetchall()
 for user in users:
 	print(user)
 
-cursor.execute('INSERT INTO Users (ussername, email, age) VALUES (?, ?, ?)', ('newuser', 'newuser@example.com' 28))
+cursor.execute('UPDATE Users SET age = ? WHERE ussername = ?', (29, 'newuser'))
 connection.commit()
 
 cursor.execute('SELECT * FROM Users')
@@ -29,7 +34,7 @@ users = cursor.fetchall()
 for user in users:
 	print(user)
 
-cursor.execute('UPDATE Users SET age = ? WHERE username = ?', (29, 'newuser'))
+cursor.execute('DELETE FROM Users WHERE ussername =?', ('newuser',))
 connection.commit()
 
 cursor.execute('SELECT * FROM Users')
@@ -37,12 +42,13 @@ users = cursor.fetchall()
 for user in users:
 	print(user)
 
-cursor.execute('DELETE FROM Users WHERE username =?', ('newuser',))
-connection.commit()
+first_user = cursor.fetchone()
+print(first_user)
 
-cursor.execute('SELECT * FROM Users')
-users = cursor.fetchall()
-for user in users:
-	print(user)
+first_five_user = cursor.fetchmany(5)
+print(first_five_user)
+
+all_user = cursor.fetchall()
+print(all_user)
 
 connection.close()
